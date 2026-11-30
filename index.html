@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mado_japan | my public journey</title>
-<meta name="description" content="my journey to Tama Art University, and a free JLPT library from N5 to N1: vocabulary, grammar, reading and ready checks.">
+<title>mado_japan | learn Japanese with me</title>
+<meta name="description" content="learn Japanese with me: a free JLPT course from N5 to N1, with vocabulary, grammar, reading and PDFs. plus my journey to Tama Art University.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="mado_japan">
-<meta property="og:description" content="my public journey to Tama Art University, plus free JLPT N5 to N1 study material.">
+<meta property="og:description" content="learn Japanese with me: free JLPT N5 to N1 study material, plus my journey to Tama Art University.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +119,17 @@ section.ink + section{border-top:0}
 .rows dt::after{content:":"}
 .rows dd{margin:0;min-width:0}
 
+
+/* landing: learn first */
+.start{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;position:relative}
+.lvgo{gap:8px}
+.lvgo a{border:1px solid var(--ink);padding:6px 12px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+.lvgo a:hover,.lvgo a:focus-visible{background:var(--lime);color:#000000}
+.tama{border-top:2px solid var(--ink);padding-top:18px;margin-top:10px;display:grid;gap:10px;position:relative;max-width:720px}
+.tama .tq{font-family:var(--f-head);font-weight:600;font-size:var(--sub);letter-spacing:-.025em;line-height:1.15;margin:0}
+body.home .hero{height:min(40vw,44vh);min-height:220px}
+@media (min-width: 900px){body.home .hero{height:44vh}body.home #p01 .h1jp{font-size:calc(var(--hook) * .8)}}
+.tama + .doors{grid-template-columns:minmax(0,1fr);max-width:480px}
 /* the two doors */
 .doors{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;position:relative}
 @media (min-width: 640px){.doors{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
@@ -1024,18 +1035,20 @@ body{background-image:none!important;background-color:#FFFFFF}
     <div class="pagehead">
       <span class="bigjp" aria-hidden="true">入口</span>
       <div class="eyebrow"><span>[01] page 01 of 10</span><span>start / <span class="jpm">入口</span></span></div>
-      <h1 class="hook">can I get into <mark class="hl">Japan's</mark> top design university<span class="cur" aria-hidden="true">_</span></h1>
-      <p class="h1jp" lang="ja"><span>日本トップの</span><span>デザイン大学に</span><span>入れるかな</span></p>
-      <p class="lede">I'm Mado, 22, from Singapore. I'm trying to get into Tama Art University, and I'm learning Japanese in public on the way. the exam is on 2026.12.17, and nobody knows how it ends yet, including me.</p>
+      <h1 class="hook">learn <mark class="hl">Japanese</mark> with me<span class="cur" aria-hidden="true">_</span></h1>
+      <p class="h1jp" lang="ja"><span>日本語、</span><span>いっしょに</span></p>
+      <p class="lede">a free course from N5 to N1: flashcards, grammar, reading and PDFs. made by me, Mado, from Singapore. I passed JLPT N2 and I'm sitting N1 this December.</p>
+      <div class="start">
+        <div class="lv lvgo" aria-label="pick your level"><a href="#p03">N5</a><a href="#p04">N4</a><a href="#p05">N3</a><a href="#p06">N2</a><a href="#p07">N1</a></div>
+        <a class="acgo" href="#p02">start learning ></a>
+      </div>
+      <div class="tama">
+        <p class="tq">can I get into Japan's top design university?</p>
+        <p class="lede">I'm trying to get into Tama Art University, and I'm learning Japanese in public on the way. the exam is on 2026.12.17, and nobody knows how it ends yet, including me.</p>
+      </div>
       <div class="doors">
-        <a class="door learn" href="#p02">
-          <div class="cap"><span>door 1</span><span class="jpm">学ぶ</span></div>
-          <p class="big">learn Japanese with me</p>
-          <div class="lv" aria-label="levels N5 to N1"><span>N5</span><span>N4</span><span>N3</span><span>N2</span><span>N1</span></div>
-          <span class="go">a free N5 to N1 course: flashcards, grammar, reading, PDFs ></span>
-        </a>
         <div class="door follow">
-          <div class="cap"><span>door 2</span><span class="jpm">見守る</span></div>
+          <div class="cap"><span>the journey</span><span class="jpm">見守る</span></div>
           <p class="big">follow my journey to Tama</p>
           <div class="links">
             <a href="https://www.instagram.com/mado_japan/" target="_blank" rel="noopener">Instagram ></a>
