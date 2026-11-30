@@ -127,8 +127,6 @@ section.ink + section{border-top:0}
 .lvgo a:hover,.lvgo a:focus-visible{background:var(--lime);color:#000000}
 .tama{border-top:2px solid var(--ink);padding-top:18px;margin-top:10px;display:grid;gap:10px;position:relative;max-width:720px}
 .tama .tq{font-family:var(--f-head);font-weight:600;font-size:var(--sub);letter-spacing:-.025em;line-height:1.15;margin:0}
-body.home .hero{height:min(40vw,44vh);min-height:220px}
-@media (min-width: 900px){body.home .hero{height:44vh}body.home #p01 .h1jp{font-size:calc(var(--hook) * .8)}}
 .tama + .doors{grid-template-columns:minmax(0,1fr);max-width:480px}
 /* the two doors */
 .doors{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;position:relative}
@@ -1037,7 +1035,7 @@ body{background-image:none!important;background-color:#FFFFFF}
       <div class="eyebrow"><span>[01] page 01 of 10</span><span>start / <span class="jpm">入口</span></span></div>
       <h1 class="hook">learn <mark class="hl">Japanese</mark> with me<span class="cur" aria-hidden="true">_</span></h1>
       <p class="h1jp" lang="ja"><span>日本語、</span><span>いっしょに</span></p>
-      <p class="lede">a free course from N5 to N1: flashcards, grammar, reading and PDFs. made by me, Mado, from Singapore. I passed JLPT N2 and I'm sitting N1 this December.</p>
+      <p class="lede">a free course from N5 to N1: flashcards, grammar, reading and PDFs. made by me, Mado, from Singapore.</p>
       <div class="start">
         <div class="lv lvgo" aria-label="pick your level"><a href="#p03">N5</a><a href="#p04">N4</a><a href="#p05">N3</a><a href="#p06">N2</a><a href="#p07">N1</a></div>
         <a class="acgo" href="#p02">start learning ></a>
@@ -1943,7 +1941,7 @@ body{background-image:none!important;background-color:#FFFFFF}
       <div class="eyebrow"><span>[02] page 02 of 10</span><span>lessons / <span class="jpm">教室</span></span></div>
       <h1><mark class="hl">private lessons</mark> open, group lessons on a waitlist<span class="cur" aria-hidden="true">_</span></h1>
       <p class="h1jp" lang="ja"><span>日本語</span><span>上手ですね！</span></p>
-      <p class="lede">I passed JLPT N2 in December 2025 and I'm sitting N1 in December 2026. private lessons are open now, online or in person, N5 to N2. group lessons are beginner and basics, and they're on a waitlist until the next run. either way: natural, easy Japanese you can actually speak.</p>
+      <p class="lede">private lessons are open now, online or in person, N5 to N2. group lessons are beginner and basics, and they're on a waitlist until the next run. either way: natural, easy Japanese you can actually speak.</p>
     </div>
     <section class="ink" id="early" aria-label="availability">
       <p class="ek">private lessons <b>open now</b>. group lessons: join the waitlist and you hear first when the next run starts.</p>
@@ -1992,7 +1990,7 @@ body{background-image:none!important;background-color:#FFFFFF}
           <div><dt>N5</dt><dd>the first step: kana, first words, first sentences</dd></div>
           <div><dt>N4</dt><dd>the basics, used in everyday situations</dd></div>
           <div><dt>N3</dt><dd>the bridge between textbook and real Japanese</dd></div>
-          <div><dt>N2</dt><dd>the level I passed. news, work and daily life</dd></div>
+          <div><dt>N2</dt><dd>news, work and daily life</dd></div>
         </dl>
         <div class="acfx" aria-label="how private lessons work">
           <div class="hi pr"><b>private lessons, open now</b><span>one on one, N5 to N2. dm me to ask for availability.</span></div>
@@ -2280,7 +2278,7 @@ body{background-image:none!important;background-color:#FFFFFF}
     ['N5','beginner','初級','the first step: kana, first words, first sentences'],
     ['N4','elementary','初級','the basics, used in everyday situations'],
     ['N3','intermediate','中級','the bridge between textbook and real Japanese'],
-    ['N2','upper intermediate','中上級','the level I passed. news, work and daily life'],
+    ['N2','upper intermediate','中上級','news, work and daily life'],
     ['N1','advanced','上級','the highest level']];
   const lad=document.getElementById('ladder');
   lad.innerHTML=LV.map((l,i)=>`<li style="--w:${64+i*9}%"><a href="#p0${3+i}"><span class="lvn">${l[0]}</span><span class="lvt"><b>${l[1]}</b><span class="stone">${l[3]}</span></span><span class="st">${i<5?'ready':'being made'}</span></a></li>`).join('');
