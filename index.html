@@ -3765,7 +3765,7 @@ addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest(S
 
 <script>/* motion pass: flashcard fling, completion burst, unit progress, magnetic buttons, story video */
 (()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)');
-window.__fling=(c,f)=>{if(!c||RM.matches||!c.animate)return;const r=c.getBoundingClientRect(),k=c.cloneNode(true);k.classList.remove('a-flip','a-next');k.classList.add('fling');
+window.__fling=(c,f)=>{if(!c||f==='got'||RM.matches||!c.animate)return;const r=c.getBoundingClientRect(),k=c.cloneNode(true);k.classList.remove('a-flip','a-next');k.classList.add('fling');
   Object.assign(k.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(k);
   const got=f==='got',x=got?-r.width*1.1:r.width*.35,y=got?-60:120,rot=got?-14:9;
   k.animate([{transform:'none',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${rot}deg) scale(${got?.9:.8})`,opacity:0}],{duration:got?520:440,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).onfinish=()=>k.remove()};
