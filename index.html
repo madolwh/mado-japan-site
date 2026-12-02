@@ -991,6 +991,34 @@ body{background-image:none!important;background-color:#FFFFFF}
   .btn:hover,.tabs button:not([aria-selected="true"]):hover,.rtog:hover,.kbtns button:hover,a.crow:hover,.next > span:has(a):hover,a.crow:focus-visible,.next > span:has(a:focus-visible){--r:150%;background-color:transparent!important}
   .btn{background-color:#000000}.btn:hover{background-color:#000000!important}
 }
+
+/* motion pass 2026.12.02: page morphs, scroll-linked reveals, weighted flashcards, felt progress, magnetic buttons, story video */
+::view-transition-old(root){animation:vt-out 260ms var(--ease) both}
+::view-transition-new(root){animation:vt-in 520ms var(--spring) both}
+::view-transition-group(ptitle){animation-duration:560ms;animation-timing-function:var(--spring)}
+@keyframes vt-out{to{opacity:0;transform:translateY(-14px) scale(.99)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
+article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .sh:not(.rv),.word:not(.rv),.sent:not(.rv),.fig:not(.rv),.crow:not(.rv),.gdl li:not(.rv){animation:sl-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .storyv{animation:sl-grow linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+  }
+  .fcard.a-flip{animation:c-flip 640ms var(--spring) both;transform-origin:50% 50%}
+  .fcard.a-flip .fback{animation:fback 420ms var(--ease) 120ms backwards}
+  .fcard.a-next{animation:c-in 560ms var(--spring) both}
+  .units button{transition:background-size 900ms var(--spring),background-color 300ms var(--ease),color 220ms,border-radius 620ms var(--spring)}
+  .units button:hover{border-radius:10px}
+  .mag{transition:translate 520ms var(--spring)}
+}
+@keyframes sl-in{from{opacity:0;transform:translateY(28px)}}
+@keyframes sl-grow{from{opacity:.25;transform:scale(.86);border-radius:28px}}
+@keyframes c-flip{0%{transform:perspective(1000px) rotateY(-88deg) scale(.96);opacity:.5}100%{transform:none;opacity:1}}
+@keyframes c-in{from{opacity:0;transform:translateX(44px) rotate(2.5deg) scale(.95)}}
+.units button:not([aria-selected="true"]):not(.sysu){background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:0 100%;background-size:100% var(--p,0%)}
+.units button.full:not([aria-selected="true"]){border-color:var(--ink)}
+.fling{position:fixed;z-index:60;pointer-events:none;margin:0}
+.burst{position:fixed;z-index:61;width:9px;height:9px;border-radius:50%;pointer-events:none}
 </style>
 </head>
 <body>
@@ -2342,7 +2370,7 @@ body{background-image:none!important;background-color:#FFFFFF}
     if(on){const cur=sb.querySelector('li.on'),ol=sb.querySelector('ol');if(cur&&ol){const l=cur.offsetLeft-ol.offsetLeft-12;if(Math.abs(ol.scrollLeft-l)>40)ol.scrollLeft=l}}};
     const q=()=>{if(!tk)tk=requestAnimationFrame(bar)};
     window.addEventListener('scroll',q,{passive:true});window.addEventListener('hashchange',()=>setTimeout(bar,60));window.addEventListener('resize',q)}
-  window.addEventListener('hashchange',()=>{const sub=show();if(target)target.scrollIntoView({block:'start'});else if(sub){const nv=document.querySelector(`#${current} .subnav`);if(nv&&nv.getBoundingClientRect().bottom<58){window.scrollTo(0,window.scrollY+nv.getBoundingClientRect().bottom-34)}else if(!nv)window.scrollTo(0,0)}else window.scrollTo(0,0)});
+  window.addEventListener('hashchange',()=>{const run=()=>{const sub=show();if(target)target.scrollIntoView({block:'start'});else if(sub){const nv=document.querySelector(`#${current} .subnav`);if(nv&&nv.getBoundingClientRect().bottom<58){window.scrollTo(0,window.scrollY+nv.getBoundingClientRect().bottom-34)}else if(!nv)window.scrollTo(0,0)}else window.scrollTo(0,0)};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(run);else run()});
 
   // countdown dial: turns in to today, and turns with the scroll
   const cv=document.getElementById('dial'),cx2=cv.getContext('2d');
@@ -3296,19 +3324,19 @@ body{background-image:none!important;background-color:#FFFFFF}
             <div class="kbtns fbt"><button type="button" class="b-ink" data-f="show" data-say="${sp}">${shown?'play':'show'}</button><button type="button" data-f="again"${shown?'':' disabled'}>again</button><button type="button" class="b-lime" data-f="got"${shown?'':' disabled'}>got it</button></div>`}
         const fpk=L.bx+':'+fk,fprev=(window.__fp||(window.__fp={}))[fpk];window.__fp[fpk]=got;const p0=fprev===undefined?got:fprev;
         host.innerHTML=`<div class="fwrap"><div class="sbar"><span class="k">flashcards</span><span class="stone fgot${got>p0?' tick':''}">${got} / ${items.length}</span></div><div class="fprog"><i style="width:${items.length?p0/items.length*100:0}%"></i></div><p class="stone fleft">${deck.length?`left this round: ${deck.length} of ${items.length}. "again" brings a card back a few cards later.`:''}</p>${card}</div>`;
-        const go=f=>{window.__fa=(f==='show'&&!shown)?'flip':(f==='got'||f==='again')?'next':'';if(f!=='show')hush();const y=scrollY;const id=deck.length?items[deck[0]].id:null;
+        const go=f=>{window.__fa=(f==='show'&&!shown)?'flip':(f==='got'||f==='again')?'next':'';if((f==='got'||f==='again')&&window.__fling)window.__fling(host.querySelector('.fcard'),f);if(f!=='show')hush();const y=scrollY;const id=deck.length?items[deck[0]].id:null;
           if(f==='show'){if(!shown){shown=true}const b=host.querySelector('[data-say]');if(b)say(b.dataset.say)}
           else if(f==='again'){boxes[id]=0;store.set(L.bx,boxes);const c=deck.shift();deck.splice(Math.min(3,deck.length),0,c);shown=false}
           else if(f==='got'){boxes[id]=(boxes[id]||0)+1;store.set(L.bx,boxes);deck.shift();shown=false}
           else if(f==='re'){fk=''}
           draw();scrollTo(0,y)};
         {const fc=host.querySelector('.fcard');if(fc&&window.__fa)fc.classList.add('a-'+window.__fa);window.__fa='';
-          const bi=host.querySelector('.fprog i');if(bi){void bi.offsetWidth;bi.style.width=(items.length?got/items.length*100:0)+'%'}}
+          const bi=host.querySelector('.fprog i');if(bi){void bi.offsetWidth;bi.style.width=(items.length?got/items.length*100:0)+'%'}if(items.length&&got===items.length&&p0<got&&window.__burst)window.__burst(host.querySelector('.fprog'));}
         host.querySelector('.fwrap').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&!b.disabled)go(b.dataset.f)};
         host.querySelector('.fwrap').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('fcard')){e.preventDefault();go('show')}};
         }
       const mark=(id,a)=>{hush();boxes[id]=a==='got'?(boxes[id]||0)+1:0;store.set(L.bx,boxes);const y=scrollY;draw();scrollTo(0,y)};
-      function draw(){const u=U[cur],testing=store.get('mj-sent-test',false);ub.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s!==undefined?sk===+b.dataset.s:(sk===null&&+b.dataset.u===cur)));
+      function draw(){const u=U[cur],testing=store.get('mj-sent-test',false);if(window.__tabp)window.__tabp(ub,U,mode,boxes);ub.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s!==undefined?sk===+b.dataset.s:(sk===null&&+b.dataset.u===cur)));
         if(mode==='g'&&sk!==null){const sy=L.gc[sk],h=document.getElementById(L.gch);box.classList.remove('testing');
           box.innerHTML=`<div class="uhead"><span class="stone">how it works</span><span class="ut">${sy.t}</span></div>`+`<div class="sysc${sy.k.length===1?' solo':''}">`+sy.k.map(k=>{const c=h.querySelector('[data-gmc="'+k+'"]');return c?c.outerHTML:''}).join('')+'</div>'+`<button type="button" class="b-lime snx">next: unit ${sk+1}, ${U[sk].t}</button>`;
           box.querySelector('.snx').onclick=()=>{hush();cur=sk;sk=null;draw();const r=ub.getBoundingClientRect();if(r.top<0||r.top>innerHeight)scrollTo(0,scrollY+r.top-70)};return}
@@ -3641,6 +3669,26 @@ try{navigator.clipboard.writeText(t.textContent).then(done,function(){var r=docu
 <script>/* hover motion: remember where the pointer came in */
 (()=>{const S='.btn,.tabs button,.rtog,.kbtns button,a.crow,.next > span';
 addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest(S);if(!el||el.contains(e.relatedTarget))return;const r=el.getBoundingClientRect();el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');el.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true})})();
+</script>
+
+<script>/* motion pass: flashcard fling, completion burst, unit progress, magnetic buttons, story video */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)');
+window.__fling=(c,f)=>{if(!c||RM.matches||!c.animate)return;const r=c.getBoundingClientRect(),k=c.cloneNode(true);k.classList.remove('a-flip','a-next');k.classList.add('fling');
+  Object.assign(k.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(k);
+  const got=f==='got',x=got?-r.width*1.1:r.width*.35,y=got?-60:120,rot=got?-14:9;
+  k.animate([{transform:'none',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${rot}deg) scale(${got?.9:.8})`,opacity:0}],{duration:got?520:440,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).onfinish=()=>k.remove()};
+window.__burst=el=>{if(!el||RM.matches)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,C=['#FFC0FB','#EBFF79','#000000'];
+  for(let i=0;i<28;i++){const d=document.createElement('i');d.className='burst';d.style.background=C[i%3];d.style.left=cx+'px';d.style.top=cy+'px';document.body.appendChild(d);
+    const a=Math.random()*Math.PI*2,v=60+Math.random()*140;d.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*v}px),calc(-50% + ${Math.sin(a)*v-40}px)) scale(.2)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).onfinish=()=>d.remove()}};
+window.__tabp=(ub,U,mode,boxes)=>{ub.querySelectorAll('button[data-u]').forEach(b=>{const i=+b.dataset.u,u=U[i];if(!u)return;
+  const ids=mode==='v'?(u.v||[]).map(w=>w.id):(u.s||[]).map((_,j)=>`u${i}:${j}`);const n=ids.length,g=ids.filter(id=>(boxes[id]||0)>0).length,p=n?g/n*100:0;
+  b.style.setProperty('--p',p.toFixed(1)+'%');b.classList.toggle('full',n>0&&g===n);b.title=(u.t||'')+(n?` · ${g} / ${n}`:'')})};
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM.matches){const S='.acgo,.lvgo a,.btn,.kbtns button,.gdl a';let cur=null;
+  addEventListener('pointermove',e=>{const el=e.target.closest&&e.target.closest(S);if(cur&&cur!==el){cur.style.translate='';cur=null}if(!el)return;cur=el;el.classList.add('mag');
+    const r=el.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;el.style.translate=`${(dx*8).toFixed(1)}px ${(dy*6).toFixed(1)}px`},{passive:true});
+  document.addEventListener('pointerleave',()=>{if(cur){cur.style.translate='';cur=null}})}
+const v=document.getElementById('storyv');if(v&&'IntersectionObserver' in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting&&!v.paused)v.pause()},{threshold:.15}).observe(v);
+})();
 </script>
 </body>
 </html>
