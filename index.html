@@ -16,7 +16,7 @@
 /* layout: the rulebook's archive-file look, turned outward. ink header, index of 9 pages, with lessons and brands at the bottom of every page, one page shown at a time, paper and ink sections. single committed light theme */
 :root{
   color-scheme: light;
-  --paper:#FFFFFF; --ink:#000000; --stone:#6B6B66; --lime:#EBFF79; --pink:#FF8FCB; --red:#E8472B;
+  --paper:#FFFFFF; --ink:#000000; --stone:#6B6B66; --lime:#EBFF79; --pink:#FFC0FB; --red:#E8472B;
   --faint: rgba(0,0,0,.12);
   --f-head: "Inter", "Helvetica Neue", Arial, sans-serif;
   --f-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -208,7 +208,7 @@ section.ink + section{border-top:0}
 .next > span:has(a){cursor:pointer;transition:background .15s,color .15s}
 .next > span a{border:0;padding:0;text-decoration:none;font-family:var(--f-head);font-weight:600;font-size:calc(var(--u)*1.6);letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
 .next > span a::after{content:"";position:absolute;inset:0}
-.next > span:has(a):hover,.next > span:has(a:focus-visible){background:#FF8FCB;color:#000000}
+.next > span:has(a):hover,.next > span:has(a:focus-visible){background:#FFC0FB;color:#000000}
 .next > span:has(a):hover a,.next > span:has(a:focus-visible) a{color:#000000}
 .next a:focus-visible{outline:none}
 /* 08.1 frosted glass over merging bubbles, the same treatment as rulebook 01.6 */
@@ -686,7 +686,7 @@ article.page:not([hidden]),section[data-sub]:not([hidden]){animation:fade 320ms 
 .word .play,.sent .play,.word .tbtn button{transition:background-color 160ms,transform 160ms var(--ease)}
 .word .play:active,.sent .play:active,.word .tbtn button:active{transform:scale(.94)}
 @media (hover:hover){
-  .word:hover,.sent:hover{background-color:rgba(255,143,203,.3);padding-left:8px}
+  .word:hover,.sent:hover{background-color:rgba(255,192,251,.3);padding-left:8px}
   .fcard{transition:transform 200ms var(--ease)}
   .fcard:hover{transform:translateY(-3px)}
 }
@@ -703,12 +703,12 @@ article.page:not([hidden]),section[data-sub]:not([hidden]){animation:fade 320ms 
 
 /* previous / next: the two boxes trade width like the doors, with a lime wipe from their own edge */
 .next{transition:grid-template-columns 520ms var(--ease)}
-.next > span:has(a){background-image:linear-gradient(#FF8FCB,#FF8FCB);background-repeat:no-repeat;background-size:0 100%;background-position:0 0;transition:background-size 320ms var(--ease),color 160ms}
+.next > span:has(a){background-image:linear-gradient(#FFC0FB,#FFC0FB);background-repeat:no-repeat;background-size:0 100%;background-position:0 0;transition:background-size 320ms var(--ease),color 160ms}
 .next > span + span:has(a){background-position:100% 0}
-.next > span:has(a):active{background-color:transparent;background-image:linear-gradient(#FF8FCB,#FF8FCB);background-size:100% 100%;color:#000000}
+.next > span:has(a):active{background-color:transparent;background-image:linear-gradient(#FFC0FB,#FFC0FB);background-size:100% 100%;color:#000000}
 .next > span:has(a):active a{color:#000000}
 @media (hover:hover){
-  .next > span:has(a):hover,.next > span:has(a:focus-visible){background-color:transparent;background-image:linear-gradient(#FF8FCB,#FF8FCB);background-size:100% 100%}
+  .next > span:has(a):hover,.next > span:has(a:focus-visible){background-color:transparent;background-image:linear-gradient(#FFC0FB,#FFC0FB);background-size:100% 100%}
   .next:has(> span:first-child > a:hover),.next:has(> span:first-child > a:focus-visible){grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr)}
   .next:has(> span:last-child > a:hover),.next:has(> span:last-child > a:focus-visible){grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr)}
 }
@@ -985,6 +985,9 @@ body{background-image:none!important;background-color:#FFFFFF}
 .shx .r b{font-weight:700}
 .shx .r small{display:block;font-size:12.5px;color:var(--stone);font-family:var(--f-body)}
 .shx .r.new small{color:#000000}
+/* hover: boxes turn into curved boxes */
+@media (hover:hover){.lvgo a,.btn,.next > span:has(a),.steps .sb a,.kgrid .kc,.subnav a,.subbar a,.gtag,.ropt:not(:disabled),.ext,a.crow,.acgo,.gdl a,.pbox button,.tabs button,.rtog,.kbtns button:not(:disabled),.door.learn,.fcard,.word,.sent,.sent .play,.word .play{transition-property:background-size,background-color,color,transform,box-shadow,padding,border-radius}
+.lvgo a:hover,.btn:hover,.next > span:has(a):hover,.steps .sb a:hover,.kgrid .kc:hover,.subnav a:hover,.subbar a:hover,.gtag:hover,.ropt:not(:disabled):hover,.ext:hover,a.crow:hover,.acgo:hover,.gdl a:hover,.pbox button:hover,.tabs button:hover,.rtog:hover,.kbtns button:not(:disabled):hover,.door.learn:hover,.fcard:hover,.word:hover,.sent:hover,.sent .play:hover,.word .play:hover{border-radius:14px}}
 </style>
 </head>
 <body>
