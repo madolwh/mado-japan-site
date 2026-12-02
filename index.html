@@ -3794,7 +3794,7 @@ const ex=nextJLPT(),exDays=Math.max(1,Math.round((ex-day0(Date.now()))/864e5));
 document.querySelectorAll('.js-jlptd').forEach(e=>e.textContent=exDays);
 const SIZE=d=>d<=3?100:d<=7?150:d<=14?300:d<=30?600:900;
 const fmt=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
-const say=t=>{try{const s=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const v=s.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;s.cancel();s.speak(u)}catch(e){}};
+const say=t=>{if(window.__say)return window.__say(t);try{const s=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';const v=s.getVoices().find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;s.cancel();s.speak(u)}catch(e){}};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 document.querySelectorAll('.cram').forEach(host=>{const art=host.dataset.art,lv=host.dataset.lv,U=(window.__LV||{})[art];if(!U)return;
   const map={};U.forEach(u=>u.v.forEach(w=>{const k=w.d+'|'+w.r;if(!map[k])map[k]=w}));
