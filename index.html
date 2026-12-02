@@ -686,7 +686,6 @@ article.page:not([hidden]),section[data-sub]:not([hidden]){animation:fade 320ms 
   .fcard:hover{transform:translateY(-3px)}
 }
 .fcard:active{transform:scale(.985)}
-.fcard.a-flip .fback{animation:fback 360ms var(--ease) backwards}
 .fcard.a-next{animation:cnext 320ms var(--ease) backwards}
 .tabs button{transition:background-size 320ms var(--ease),background-color 200ms,color 160ms,transform 160ms var(--ease)}
 @media (prefers-reduced-motion:reduce){
@@ -1004,8 +1003,6 @@ article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
     .sh:not(.rv),.word:not(.rv),.sent:not(.rv),.fig:not(.rv),.crow:not(.rv),.gdl li:not(.rv){animation:sl-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
     .storyv{animation:sl-grow linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
   }
-  .fcard.a-flip{animation:c-flip 640ms var(--spring) both;transform-origin:50% 50%}
-  .fcard.a-flip .fback{animation:fback 420ms var(--ease) 120ms backwards}
   .fcard.a-next{animation:c-in 560ms var(--spring) both}
   .units button{transition:background-size 900ms var(--spring),background-color 300ms var(--ease),color 220ms,border-radius 620ms var(--spring)}
   .units button:hover{border-radius:10px}
@@ -1013,7 +1010,7 @@ article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
 }
 @keyframes sl-in{from{opacity:0;transform:translateY(28px)}}
 @keyframes sl-grow{from{opacity:.25;transform:scale(.86);border-radius:28px}}
-@keyframes c-flip{0%{transform:perspective(1000px) rotateY(-88deg) scale(.96);opacity:.5}100%{transform:none;opacity:1}}
+
 @keyframes c-in{from{opacity:0;transform:translateX(44px) rotate(2.5deg) scale(.95)}}
 .units button:not([aria-selected="true"]):not(.sysu){background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-position:0 100%;background-size:100% var(--p,0%)}
 .units button.full:not([aria-selected="true"]){border-color:var(--ink)}
@@ -3400,7 +3397,8 @@ article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
     const gcards=i=>{const ks=L.gc&&L.gc[i],h=L.gch&&document.getElementById(L.gch);if(!ks||!h)return '';return ks.map(k=>{const c=h.querySelector('[data-gmc="'+k+'"]');return c?'<div class="gin">'+c.innerHTML+'</div>':''}).join('')};
     function mount(mode){
       const ub=document.getElementById(L[mode]),box=document.getElementById(L[mode+'b']);let cur=0,sk=null;
-      ub.innerHTML=U.map((u,i)=>{const sy=mode==='g'&&L.gc&&L.gc[i],sb=sy?`<button type="button" role="tab" data-s="${i}" class="sysu" aria-selected="false" title="${sy.t}">${sy.n}</button>`:'';return sb+`<button type="button" role="tab" data-u="${i}" class="${u.s?'':'wip'}" aria-selected="false" title="${u.t}">${i+1}</button>`}).join('');
+      const HIDE=u=>(mode==='v'&&u.go)||(mode==='g'&&u.vo),NUM={};let nn=0;U.forEach((u,i)=>{if(!HIDE(u))NUM[i]=++nn});while(cur<U.length-1&&HIDE(U[cur]))cur++;
+      ub.innerHTML=U.map((u,i)=>{if(HIDE(u))return'';const sy=mode==='g'&&L.gc&&L.gc[i],sb=sy?`<button type="button" role="tab" data-s="${i}" class="sysu" aria-selected="false" title="${sy.t}">${sy.n}</button>`:'';return sb+`<button type="button" role="tab" data-u="${i}" class="${u.s?'':'wip'}" aria-selected="false" title="${u.t}">${NUM[i]}</button>`}).join('');
       ub.onclick=e=>{const b=e.target.closest('button');if(!b)return;hush();if(b.dataset.s!==undefined){sk=+b.dataset.s}else{sk=null;cur=+b.dataset.u}draw()};
       let fk='',deck=[],shown=false;const kjs=()=>(L.kanji&&L.kanji[cur+1])||[];
       const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3433,9 +3431,9 @@ article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
       const mark=(id,a)=>{hush();boxes[id]=a==='got'?(boxes[id]||0)+1:0;store.set(L.bx,boxes);const y=scrollY;draw();scrollTo(0,y)};
       function draw(){const u=U[cur],testing=store.get('mj-sent-test',false);if(window.__tabp)window.__tabp(ub,U,mode,boxes);ub.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s!==undefined?sk===+b.dataset.s:(sk===null&&+b.dataset.u===cur)));
         if(mode==='g'&&sk!==null){const sy=L.gc[sk],h=document.getElementById(L.gch);box.classList.remove('testing');
-          box.innerHTML=`<div class="uhead"><span class="stone">how it works</span><span class="ut">${sy.t}</span></div>`+`<div class="sysc${sy.k.length===1?' solo':''}">`+sy.k.map(k=>{const c=h.querySelector('[data-gmc="'+k+'"]');return c?c.outerHTML:''}).join('')+'</div>'+`<button type="button" class="b-lime snx">next: unit ${sk+1}, ${U[sk].t}</button>`;
+          box.innerHTML=`<div class="uhead"><span class="stone">how it works</span><span class="ut">${sy.t}</span></div>`+`<div class="sysc${sy.k.length===1?' solo':''}">`+sy.k.map(k=>{const c=h.querySelector('[data-gmc="'+k+'"]');return c?c.outerHTML:''}).join('')+'</div>'+`<button type="button" class="b-lime snx">next: unit ${NUM[sk]||sk+1}, ${U[sk].t}</button>`;
           box.querySelector('.snx').onclick=()=>{hush();cur=sk;sk=null;draw();const r=ub.getBoundingClientRect();if(r.top<0||r.top>innerHeight)scrollTo(0,scrollY+r.top-70)};return}
-        const head=`<div class="uhead"><span class="stone">unit ${cur+1} of ${U.length}</span><span class="ut">${u.t}</span></div>`;
+        const head=`<div class="uhead"><span class="stone">unit ${NUM[cur]} of ${nn}</span><span class="ut">${u.t}</span></div>`;
         if(mode==='v'&&u.go){box.innerHTML=head+'<div class="empty"><span class="k">grammar only</span><p>this unit has grammar and sentences, no word list. open the grammar tab to study it.</p></div>';return}
         if(mode==='g'&&u.vo){box.innerHTML=head+'<div class="empty"><span class="k">words only</span><p>this unit is extra vocabulary, no grammar. open the vocabulary tab to study it.</p></div>';return}
         if(!u.s){box.innerHTML=head+`<div class="empty"><span class="k">being written</span><p>grammar: ${u.g}</p></div>`;return}
@@ -3450,7 +3448,7 @@ article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
         else{const got=u.s.filter((_,i)=>(boxes[`u${cur}:${i}`]||0)>0).length;
           box.innerHTML=head+`<div class="gram">${u.gram.map((g,gi)=>{const gk=L.gt&&L.gt[cur+'.'+gi],gt=gk&&GTAG[gk];return `<div><span class="gp" lang="ja">${g[0]}${gt?`<button type="button" class="gtag" data-gm="${gt[0]}" title="how it works">${gt[1]}</button>`:''}</span><span>${g[1]}<span class="gx stone"><span class="kx" lang="ja">${g[2]}</span></span></span></div>`}).join('')}</div>${mkbox(u.mk)}<div class="fcbox"></div>`
             +sws(testing,`${got} / ${u.s.length}`,'sentences')+`<ol class="sents">${u.s.map((x,i)=>`<li class="sent" data-i="${i}">
-            <span class="sno">${cur+1}.${String(i+1).padStart(2,'0')}</span>
+            <span class="sno">${NUM[cur]}.${String(i+1).padStart(2,'0')}</span>
             <div class="sbody"><p class="sj" lang="ja">${html(x[0])}</p><p class="sr rmj">${x[1]}</p>
               <div class="ans"><p class="se">${x[2]}</p><p class="tw"><span>word:</span> <span class="kx" lang="ja">${x[3]}</span> · ${x[4]}</p></div>
               <div class="tbtn"><button type="button" data-a="again">again</button><button type="button" class="g" data-a="got">got it</button></div>
