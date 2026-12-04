@@ -992,12 +992,6 @@ body{background-image:none!important;background-color:#FFFFFF}
 }
 
 /* motion pass 2026.12.02: page morphs, scroll-linked reveals, weighted flashcards, felt progress, magnetic buttons, story video */
-::view-transition-old(root){animation:vt-out 260ms var(--ease) both}
-::view-transition-new(root){animation:vt-in 520ms var(--spring) both}
-::view-transition-group(ptitle){animation-duration:560ms;animation-timing-function:var(--spring)}
-@keyframes vt-out{to{opacity:0;transform:translateY(-14px) scale(.99)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(26px)}}
-article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     .sh:not(.rv),.word:not(.rv),.sent:not(.rv),.fig:not(.rv),.crow:not(.rv),.gdl li:not(.rv){animation:sl-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
@@ -2461,7 +2455,7 @@ article.page:not([hidden]) .pagehead h1{view-transition-name:ptitle}
     if(on){const cur=sb.querySelector('li.on'),ol=sb.querySelector('ol');if(cur&&ol){const l=cur.offsetLeft-ol.offsetLeft-12;if(Math.abs(ol.scrollLeft-l)>40)ol.scrollLeft=l}}};
     const q=()=>{if(!tk)tk=requestAnimationFrame(bar)};
     window.addEventListener('scroll',q,{passive:true});window.addEventListener('hashchange',()=>setTimeout(bar,60));window.addEventListener('resize',q)}
-  window.addEventListener('hashchange',()=>{const run=()=>{const sub=show();if(target)target.scrollIntoView({block:'start'});else if(sub){const nv=document.querySelector(`#${current} .subnav`);if(nv&&nv.getBoundingClientRect().bottom<58){window.scrollTo(0,window.scrollY+nv.getBoundingClientRect().bottom-34)}else if(!nv)window.scrollTo(0,0)}else window.scrollTo(0,0)};if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(run);else run()});
+  window.addEventListener('hashchange',()=>{const run=()=>{const sub=show();if(target)target.scrollIntoView({block:'start'});else if(sub){const nv=document.querySelector(`#${current} .subnav`);if(nv&&nv.getBoundingClientRect().bottom<58){window.scrollTo(0,window.scrollY+nv.getBoundingClientRect().bottom-34)}else if(!nv)window.scrollTo(0,0)}else window.scrollTo(0,0)};run()});
 
   // countdown dial: turns in to today, and turns with the scroll
   const cv=document.getElementById('dial'),cx2=cv.getContext('2d');
