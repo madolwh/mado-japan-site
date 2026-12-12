@@ -942,16 +942,18 @@ body{background-image:none!important;background-color:#FFFFFF}
 #early.over .tm,#early.over .eg{display:none}
 #p08 .body p+p{margin-top:12px}
 /* 10 mado web */
-.gdl{list-style:none;margin:0 0 20px;padding:0 8px 0 0;display:grid;gap:12px;max-width:760px}
-.gdl a{display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:end;border:2px solid var(--ink);padding:22px 22px 20px;text-decoration:none;color:var(--ink);background:var(--paper);transition:transform .15s,box-shadow .15s}
-.gdl a:hover,.gdl a:focus-visible{background:var(--paper);color:#000000;transform:translateY(-3px)}
-.gdl a:active{transform:scale(.98)}
-.gdl .gn{grid-column:1/-1;font-size:12px;letter-spacing:.08em}
+.gdl{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0;max-width:760px;border-top:2px solid var(--ink)}
+.gdl a{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;border:0;border-bottom:1px solid var(--ink);padding:22px 6px 22px 0;text-decoration:none;color:var(--ink);background:transparent}
+.gdl a:hover,.gdl a:focus-visible{background:transparent!important;color:#000000;transform:none!important;border-radius:0!important}
+.gdl .gt{transition:transform .5s var(--spring,cubic-bezier(.3,1.5,.5,1))}
+.gdl a:hover .gt,.gdl a:focus-visible .gt{transform:translateX(8px)}
+.gdl a:active .ga{transform:rotate(-45deg) scale(.92)}
+.gdl .gn{grid-column:1/-1;font-size:12px;letter-spacing:.08em;color:var(--stone)}
 .gdl .gt{font-family:var(--f-head);font-weight:600;font-size:clamp(24px,4.6vw,36px);letter-spacing:-.025em;line-height:1.08}
 .gdl .ga{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;transition:transform .5s var(--spring,cubic-bezier(.3,1.5,.5,1)),background .3s,color .3s}
 .gdl .ga svg{width:26px;height:26px}
 .gdl a:hover .ga,.gdl a:focus-visible .ga{transform:rotate(-45deg) scale(1.1);background:var(--pink);color:#000}
-@media (max-width:600px){.gdl a{grid-template-columns:1fr}.gdl .ga{justify-self:start}}
+@media (max-width:600px){.gdl .ga{width:44px;height:44px}.gdl .ga svg{width:20px;height:20px}}
 @media (prefers-reduced-motion:reduce){.gdl a{transition:none}.gdl a:hover,.gdl a:active{transform:none}}
 #p10 h3{font-family:var(--f-head);font-weight:600;font-size:var(--sub);letter-spacing:-.025em;line-height:1.1;margin:26px 0 12px}
 #p10 h3:first-child{margin-top:0}
