@@ -1073,6 +1073,18 @@ transform:scale(1.04);box-shadow:0 0 24px rgba(255,192,251,.9),0 0 48px rgba(235
 .acgo.rbtn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:no-preference){.acgo.rbtn{animation:rbspin 4s linear infinite}.acgo.rbtn:hover{animation-duration:1.4s}}
 .inkp .acgo.rbtn{justify-self:start}
+/* rainbow ring on hover: lessons in the index, and lessons in contact me */
+.rbh{position:relative}
+.rbh::after{content:"";position:absolute;inset:-5px -8px;border-radius:12px;padding:3px;pointer-events:none;opacity:0;transform:scale(.96);
+background:conic-gradient(from var(--ra),#EBFF79,#FFC0FB,#EBFF79,#FFC0FB,#EBFF79);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+transition:opacity .3s ease,transform .45s var(--spring,ease)}
+a.crow.rbh::after{inset:6px}
+.rbh:hover::after,.rbh:focus-visible::after{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.rbh:hover::after,.rbh:focus-visible::after{animation:rbspin 1.6s linear infinite}}
+a.crow.rbh:hover,a.crow.rbh:focus-visible{--r:0%!important;color:#fff!important;background-color:transparent!important}
+a.crow.rbh:hover .cn,a.crow.rbh:focus-visible .cn{color:var(--stone)!important}
+a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
 @keyframes rbspin{to{--ra:360deg}}
 </style>
 </head>
@@ -1101,7 +1113,7 @@ transform:scale(1.04);box-shadow:0 0 24px rgba(255,192,251,.9),0 0 48px rgba(235
       <div class="grp"><div class="gl"><span>front</span><span class="jpm">入口</span></div><ol>
         <li data-p="p01"><a href="#p01"><span class="n">01</span><span class="t">start here</span></a></li></ol></div>
       <div class="grp"><div class="gl"><span>lessons</span><span class="jpm">教室</span></div><ol>
-        <li data-p="p08" class="wrap"><a href="#p08"><span class="n">02</span><span class="t">private and <br>group lessons</span></a></li></ol></div>
+        <li data-p="p08" class="wrap"><a class="rbh" href="#p08"><span class="n">02</span><span class="t">private and <br>group lessons</span></a></li></ol></div>
       <div class="grp"><div class="gl"><span>learn Japanese</span><span class="jpm">学ぶ</span></div><ol>
         <li data-p="p02"><a href="#p02"><span class="n">03</span><span class="t">how to learn Japanese</span></a></li>
         <li data-p="p03"><a href="#p03"><span class="n">04</span><span class="t">N5</span></a></li>
@@ -2660,7 +2672,7 @@ transform:scale(1.04);box-shadow:0 0 24px rgba(255,192,251,.9),0 0 48px rgba(235
     <div class="ftop"><span>contact / <span class="jpm">連絡</span></span><span class="js-tag">[Tama.068]</span></div>
     <h2 class="fh2">contact me<span class="cur lt" aria-hidden="true">_</span></h2>
     <div class="crows">
-      <a class="crow" href="https://ig.me/m/mado_japan" target="_blank" rel="noopener"><span class="cl">for lessons</span><span class="cn">private lessons open now. group lessons: dm "waitlist"</span><span class="ca">message me ></span></a>
+      <a class="crow rbh" href="https://ig.me/m/mado_japan" target="_blank" rel="noopener"><span class="cl">for lessons</span><span class="cn">private lessons open now. group lessons: dm "waitlist"</span><span class="ca">message me ></span></a>
       <a class="crow" href="mailto:madojapan.daily@gmail.com?subject=brand%20work"><span class="cl">for brand work</span><span class="cn">work with me on your brand. madojapan.daily@gmail.com</span><span class="ca">email me ></span></a>
     </div>
     <div class="fbot"><span class="wm">mado<span class="us cur">_</span>japan</span><small>my public journey</small></div>
