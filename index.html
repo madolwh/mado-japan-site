@@ -1065,11 +1065,11 @@ body{background-image:none!important;background-color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.sfig .a-c1,.sfig .a-c2,.sfig .a-c3,.sfig .a-eq,.sfig .a-bub,.sfig .a-conf{opacity:1}}
 /* rainbow button: only for the one action that matters most */
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
-.acgo.rbtn{position:relative;border:3px solid transparent;border-radius:999px;padding:14px 30px;font-size:17px;color:#fff;
-background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#7B2FF7,#C026D3,#F1078F,#FF5A3D,#F1078F,#C026D3,#7B2FF7) border-box;
+.acgo.rbtn{position:relative;border:5px solid transparent;box-shadow:0 0 0 1.5px #000;border-radius:999px;padding:14px 30px;font-size:17px;color:#fff;
+background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#EBFF79,#FFC0FB,#EBFF79,#FFC0FB,#EBFF79) border-box;
 transition:transform .35s var(--spring,ease),box-shadow .35s ease}
-.acgo.rbtn:hover,.acgo.rbtn:focus-visible{background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#7B2FF7,#C026D3,#F1078F,#FF5A3D,#F1078F,#C026D3,#7B2FF7) border-box;color:#fff;
-transform:scale(1.04);box-shadow:0 0 22px rgba(241,7,143,.45),0 0 44px rgba(123,47,247,.25)}
+.acgo.rbtn:hover,.acgo.rbtn:focus-visible{background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#EBFF79,#FFC0FB,#EBFF79,#FFC0FB,#EBFF79) border-box;color:#fff;
+transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),0 0 48px rgba(235,255,121,.7)}
 .acgo.rbtn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:no-preference){.acgo.rbtn{animation:rbspin 4s linear infinite}.acgo.rbtn:hover{animation-duration:1.4s}}
 @keyframes rbspin{to{--ra:360deg}}
