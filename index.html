@@ -944,11 +944,13 @@ body{background-image:none!important;background-color:#FFFFFF}
 /* 10 mado web */
 .gdl{list-style:none;margin:0 0 20px;padding:0 8px 0 0;display:grid;gap:12px;max-width:760px}
 .gdl a{display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:end;border:2px solid var(--ink);padding:22px 22px 20px;text-decoration:none;color:var(--ink);background:var(--paper);box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
-.gdl a:hover,.gdl a:focus-visible{background:var(--pink);color:#000000;transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.gdl a:hover,.gdl a:focus-visible{background:var(--paper);color:#000000;transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
 .gdl a:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
 .gdl .gn{grid-column:1/-1;font-size:12px;letter-spacing:.08em}
 .gdl .gt{font-family:var(--f-head);font-weight:600;font-size:clamp(24px,4.6vw,36px);letter-spacing:-.025em;line-height:1.08}
-.gdl .ga{background:var(--ink);color:var(--paper);font-weight:600;padding:12px 16px;white-space:nowrap;font-size:14px}
+.gdl .ga{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;transition:transform .5s var(--spring,cubic-bezier(.3,1.5,.5,1)),background .3s,color .3s}
+.gdl .ga svg{width:26px;height:26px}
+.gdl a:hover .ga,.gdl a:focus-visible .ga{transform:rotate(-45deg) scale(1.1);background:var(--pink);color:#000}
 @media (max-width:600px){.gdl a{grid-template-columns:1fr}.gdl .ga{justify-self:start}}
 @media (prefers-reduced-motion:reduce){.gdl a{transition:none}.gdl a:hover,.gdl a:active{transform:none}}
 #p10 h3{font-family:var(--f-head);font-weight:600;font-size:var(--sub);letter-spacing:-.025em;line-height:1.1;margin:26px 0 12px}
@@ -1086,6 +1088,14 @@ a.crow.rbh:hover,a.crow.rbh:focus-visible{--r:0%!important;color:#fff!important;
 a.crow.rbh:hover .cn,a.crow.rbh:focus-visible .cn{color:var(--stone)!important}
 a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
 .inkp .inkfx{margin:0;color:#D6D6D2;font-size:14px;line-height:1.6}
+.crt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px;max-width:560px}
+.crt a{background:var(--ink);color:#fff;text-decoration:none;font-family:var(--f-head);font-weight:600;font-size:18px;padding:10px 10px 9px;display:flex;flex-direction:column;line-height:1.1;transition:transform .45s var(--spring,cubic-bezier(.3,1.5,.5,1)),background .3s,color .3s}
+.crt a small{font:11px var(--f-mono,monospace);color:var(--lime);margin-top:4px;font-weight:400}
+.crt a:hover,.crt a:focus-visible{background:var(--pink);color:#000;transform:translateY(-5px)}
+.crt a:hover small,.crt a:focus-visible small{color:#000}
+@media (max-width:480px){.crt .cw{display:none}}
+.crt a:active{transform:translateY(0) scale(.96)}
+@media (prefers-reduced-motion:reduce){.crt a{transition:none}.crt a:hover{transform:none}}
 @keyframes rbspin{to{--ra:360deg}}
 </style>
 </head>
@@ -1147,7 +1157,7 @@ a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
       </div>
       <div class="cramcta">
         <p><span class="k">JLPT in <b class="js-jlptd">?</b> days?</span> skip the full lists. cram every word, most-used first, one pack a day.</p>
-        <div class="lv lvgo" aria-label="cram mode by level"><a href="#n5-cram">N5</a><a href="#n4-cram">N4</a><a href="#n3-cram">N3</a><a href="#n2-cram">N2</a><a href="#n1-cram">N1</a></div>
+        <div class="crt" aria-label="cram mode by level"><a href="#n5-cram">N5<small>1,101<span class="cw"> words</span></small></a><a href="#n4-cram">N4<small>885<span class="cw"> words</span></small></a><a href="#n3-cram">N3<small>1,951<span class="cw"> words</span></small></a><a href="#n2-cram">N2<small>2,085<span class="cw"> words</span></small></a><a href="#n1-cram">N1<small>2,415<span class="cw"> words</span></small></a></div>
       </div>
       <div class="tama">
         <p class="tq">can I get into Japan's top design university?</p>
@@ -2265,10 +2275,10 @@ a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
       <div class="sh"><span class="no">10.1</span><h2>the guides</h2><span class="jpm">ガイド</span></div>
       <div class="body">
         <ol class="gdl">
-          <li><a href="#ai-free"><span class="gn">guide 01 · free</span><span class="gt">6 months of free AI, if you're Singaporean</span><span class="ga">read the guide ></span></a></li>
-          <li><a href="#n2-4days"><span class="gn">guide 02 · Japanese</span><span class="gt">how I passed N2 in 4 days</span><span class="ga">read the guide ></span></a></li>
-          <li><a href="#schadenfreude"><span class="gn">guide 03 · philosophy</span><span class="gt">why do we enjoy other people's failure?</span><span class="ga">read the guide ></span></a></li>
-          <li><a href="#study-japan"><span class="gn">guide 04 · Japan</span><span class="gt">how to study in Japan, step by step</span><span class="ga">read the guide ></span></a></li>
+          <li><a href="#ai-free"><span class="gn">guide 01 · free</span><span class="gt">6 months of free AI, if you're Singaporean</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#n2-4days"><span class="gn">guide 02 · Japanese</span><span class="gt">how I passed N2 in 4 days</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#schadenfreude"><span class="gn">guide 03 · philosophy</span><span class="gt">why do we enjoy other people's failure?</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#study-japan"><span class="gn">guide 04 · Japan</span><span class="gt">how to study in Japan, step by step</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         </ol>
         <div class="empty"><span class="k">more coming</span><p>new guides get added here, one at a time.</p></div>
       </div>
@@ -2289,11 +2299,11 @@ a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
       <div class="sh"><span class="no">11.1</span><h2>pick your level</h2><span class="jpm">レベル</span></div>
       <div class="body">
         <ol class="gdl">
-          <li><a href="#n5-cram"><span class="gn">N5 · all 1,101 words</span><span class="gt">cram N5, most-used first</span><span class="ga">start cramming ></span></a></li>
-          <li><a href="#n4-cram"><span class="gn">N4 · all 885 words</span><span class="gt">cram N4, most-used first</span><span class="ga">start cramming ></span></a></li>
-          <li><a href="#n3-cram"><span class="gn">N3 · all 1,951 words</span><span class="gt">cram N3, most-used first</span><span class="ga">start cramming ></span></a></li>
-          <li><a href="#n2-cram"><span class="gn">N2 · all 2,085 words</span><span class="gt">cram N2, most-used first</span><span class="ga">start cramming ></span></a></li>
-          <li><a href="#n1-cram"><span class="gn">N1 · all 2,415 words</span><span class="gt">cram N1, most-used first</span><span class="ga">start cramming ></span></a></li>
+          <li><a href="#n5-cram"><span class="gn">N5 · all 1,101 words</span><span class="gt">cram N5, most-used first</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#n4-cram"><span class="gn">N4 · all 885 words</span><span class="gt">cram N4, most-used first</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#n3-cram"><span class="gn">N3 · all 1,951 words</span><span class="gt">cram N3, most-used first</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#n2-cram"><span class="gn">N2 · all 2,085 words</span><span class="gt">cram N2, most-used first</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          <li><a href="#n1-cram"><span class="gn">N1 · all 2,415 words</span><span class="gt">cram N1, most-used first</span><span class="ga" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         </ol>
         <p class="stone" style="font-size:12px">the JLPT doesn't publish which words it tests. these sets are ranked by how often each word is used in real Japanese (news, books, the web), which is what the test is written from.</p>
       </div>
