@@ -943,15 +943,15 @@ body{background-image:none!important;background-color:#FFFFFF}
 #p08 .body p+p{margin-top:12px}
 /* 10 mado web */
 .gdl{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:0;max-width:760px;border-top:2px solid var(--ink)}
-.gdl a{display:grid;grid-template-columns:1fr auto;gap:10px 20px;align-items:center;border:0;border-bottom:1px solid var(--ink);padding:22px 6px 22px 0;text-decoration:none;color:var(--ink);background:transparent}
+.gdl a{display:grid;grid-template-columns:clamp(44px,8vw,72px) minmax(0,1fr);gap:4px 14px;align-items:start;border:0;border-bottom:1px solid var(--ink);padding:20px 0 22px;text-decoration:none;color:var(--ink);background:transparent}
 .gdl a:hover,.gdl a:focus-visible{background:transparent!important;color:#000000;transform:none!important;border-radius:0!important}
-.gdl .gt{transition:transform .5s var(--spring,cubic-bezier(.3,1.5,.5,1))}
-.gdl a:hover .gt,.gdl a:focus-visible .gt{transform:translateX(8px)}
-
-.gdl .gn{grid-column:1/-1;font-size:12px;letter-spacing:.08em;color:var(--stone)}
-.gdl .gt{font-family:var(--f-head);font-weight:600;font-size:clamp(24px,4.6vw,36px);letter-spacing:-.025em;line-height:1.08}
-.gdl .ga{font:13px var(--f-mono,monospace);white-space:nowrap;padding:3px 6px;background:linear-gradient(var(--lime),var(--lime)) 0 100%/100% 0 no-repeat;transition:background-size .35s var(--ease,ease)}
-.gdl a:hover .ga,.gdl a:focus-visible .ga{background-size:100% 100%}
+.gdl .gno{font:400 clamp(15px,2vw,18px) var(--f-mono,monospace);align-self:start;padding-top:clamp(6px,1.1vw,11px);color:var(--stone);transition:color .3s}
+.gdl .gb{display:grid;gap:8px}
+.gdl .gt{font-family:var(--f-head);font-weight:600;font-size:clamp(24px,4.6vw,36px);letter-spacing:-.025em;line-height:1.12}
+.gdl .gt span{background:linear-gradient(transparent 14%,var(--lime) 14%,var(--lime) 94%,transparent 94%) 0 0/0% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .5s var(--ease,ease)}
+.gdl .gn{font-size:12px;letter-spacing:.06em;color:var(--stone)}
+.gdl a:hover .gt span,.gdl a:focus-visible .gt span{background-size:100% 100%}
+.gdl a:hover .gno,.gdl a:focus-visible .gno{color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){.gdl a{transition:none}.gdl a:hover,.gdl a:active{transform:none}}
 #p10 h3{font-family:var(--f-head);font-weight:600;font-size:var(--sub);letter-spacing:-.025em;line-height:1.1;margin:26px 0 12px}
@@ -2276,10 +2276,10 @@ a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
       <div class="sh"><span class="no">10.1</span><h2>the guides</h2><span class="jpm">ガイド</span></div>
       <div class="body">
         <ol class="gdl">
-          <li><a href="#ai-free"><span class="gn">guide 01 · free</span><span class="gt">6 months of free AI, if you're Singaporean</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#n2-4days"><span class="gn">guide 02 · Japanese</span><span class="gt">how I passed N2 in 4 days</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#schadenfreude"><span class="gn">guide 03 · philosophy</span><span class="gt">why do we enjoy other people's failure?</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#study-japan"><span class="gn">guide 04 · Japan</span><span class="gt">how to study in Japan, step by step</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
+          <li><a href="#ai-free"><span class="gno">01</span><span class="gb"><span class="gt"><span>6 months of free AI, if you're Singaporean</span></span><span class="gn">free</span></span></a></li>
+          <li><a href="#n2-4days"><span class="gno">02</span><span class="gb"><span class="gt"><span>how I passed N2 in 4 days</span></span><span class="gn">Japanese</span></span></a></li>
+          <li><a href="#schadenfreude"><span class="gno">03</span><span class="gb"><span class="gt"><span>why do we enjoy other people's failure?</span></span><span class="gn">philosophy</span></span></a></li>
+          <li><a href="#study-japan"><span class="gno">04</span><span class="gb"><span class="gt"><span>how to study in Japan, step by step</span></span><span class="gn">Japan</span></span></a></li>
         </ol>
         <div class="empty"><span class="k">more coming</span><p>new guides get added here, one at a time.</p></div>
       </div>
@@ -2300,11 +2300,11 @@ a.crow.rbh:hover .ca,a.crow.rbh:focus-visible .ca{color:var(--lime)!important}
       <div class="sh"><span class="no">11.1</span><h2>pick your level</h2><span class="jpm">レベル</span></div>
       <div class="body">
         <ol class="gdl">
-          <li><a href="#n5-cram"><span class="gn">N5 · all 1,101 words</span><span class="gt">cram N5, most-used first</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#n4-cram"><span class="gn">N4 · all 885 words</span><span class="gt">cram N4, most-used first</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#n3-cram"><span class="gn">N3 · all 1,951 words</span><span class="gt">cram N3, most-used first</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#n2-cram"><span class="gn">N2 · all 2,085 words</span><span class="gt">cram N2, most-used first</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
-          <li><a href="#n1-cram"><span class="gn">N1 · all 2,415 words</span><span class="gt">cram N1, most-used first</span><span class="ga" aria-hidden="true">read &gt;</span></a></li>
+          <li><a href="#n5-cram"><span class="gno">N5</span><span class="gb"><span class="gt"><span>cram N5, most-used first</span></span><span class="gn">all 1,101 words</span></span></a></li>
+          <li><a href="#n4-cram"><span class="gno">N4</span><span class="gb"><span class="gt"><span>cram N4, most-used first</span></span><span class="gn">all 885 words</span></span></a></li>
+          <li><a href="#n3-cram"><span class="gno">N3</span><span class="gb"><span class="gt"><span>cram N3, most-used first</span></span><span class="gn">all 1,951 words</span></span></a></li>
+          <li><a href="#n2-cram"><span class="gno">N2</span><span class="gb"><span class="gt"><span>cram N2, most-used first</span></span><span class="gn">all 2,085 words</span></span></a></li>
+          <li><a href="#n1-cram"><span class="gno">N1</span><span class="gb"><span class="gt"><span>cram N1, most-used first</span></span><span class="gn">all 2,415 words</span></span></a></li>
         </ol>
         <p class="stone" style="font-size:12px">the JLPT doesn't publish which words it tests. these sets are ranked by how often each word is used in real Japanese (news, books, the web), which is what the test is written from.</p>
       </div>
