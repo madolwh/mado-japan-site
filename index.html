@@ -1063,6 +1063,16 @@ body{background-image:none!important;background-color:#FFFFFF}
 @keyframes sconf{0%,30%{opacity:0;transform:translateY(10px)}40%{opacity:1}85%{opacity:1;transform:translateY(-14px)}100%{opacity:0}}
 }
 @media (prefers-reduced-motion:reduce){.sfig .a-c1,.sfig .a-c2,.sfig .a-c3,.sfig .a-eq,.sfig .a-bub,.sfig .a-conf{opacity:1}}
+/* rainbow button: only for the one action that matters most */
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.acgo.rbtn{position:relative;border:3px solid transparent;border-radius:999px;padding:14px 30px;font-size:17px;color:#fff;
+background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#7B2FF7,#C026D3,#F1078F,#FF5A3D,#F1078F,#C026D3,#7B2FF7) border-box;
+transition:transform .35s var(--spring,ease),box-shadow .35s ease}
+.acgo.rbtn:hover,.acgo.rbtn:focus-visible{background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#7B2FF7,#C026D3,#F1078F,#FF5A3D,#F1078F,#C026D3,#7B2FF7) border-box;color:#fff;
+transform:scale(1.04);box-shadow:0 0 22px rgba(241,7,143,.45),0 0 44px rgba(123,47,247,.25)}
+.acgo.rbtn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:no-preference){.acgo.rbtn{animation:rbspin 4s linear infinite}.acgo.rbtn:hover{animation-duration:1.4s}}
+@keyframes rbspin{to{--ra:360deg}}
 </style>
 </head>
 <body>
@@ -1119,7 +1129,7 @@ body{background-image:none!important;background-color:#FFFFFF}
       <p class="lede">a free course from N5 to N1: flashcards, grammar, reading and PDFs. made by me, Mado, from Singapore.</p>
       <div class="start">
         <div class="lv lvgo" aria-label="pick your level"><a href="#p03">N5</a><a href="#p04">N4</a><a href="#p05">N3</a><a href="#p06">N2</a><a href="#p07">N1</a></div>
-        <a class="acgo" href="#p02">start learning ></a>
+        <a class="acgo rbtn" href="#p02">start learning ></a>
       </div>
       <div class="cramcta">
         <p><span class="k">JLPT in <b class="js-jlptd">?</b> days?</span> skip the full lists. cram every word, most-used first, one pack a day.</p>
