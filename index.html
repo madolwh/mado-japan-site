@@ -1065,13 +1065,14 @@ body{background-image:none!important;background-color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.sfig .a-c1,.sfig .a-c2,.sfig .a-c3,.sfig .a-eq,.sfig .a-bub,.sfig .a-conf{opacity:1}}
 /* rainbow button: only for the one action that matters most */
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
-.acgo.rbtn{position:relative;border:5px solid transparent;box-shadow:0 0 0 1.5px #000;border-radius:999px;padding:14px 30px;font-size:17px;color:#fff;
+.acgo.rbtn{position:relative;border:3px solid transparent;border-radius:999px;padding:14px 30px;font-size:17px;color:#fff;
 background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#EBFF79,#FFC0FB,#EBFF79,#FFC0FB,#EBFF79) border-box;
 transition:transform .35s var(--spring,ease),box-shadow .35s ease}
 .acgo.rbtn:hover,.acgo.rbtn:focus-visible{background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--ra),#EBFF79,#FFC0FB,#EBFF79,#FFC0FB,#EBFF79) border-box;color:#fff;
-transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),0 0 48px rgba(235,255,121,.7)}
+transform:scale(1.04);box-shadow:0 0 24px rgba(255,192,251,.9),0 0 48px rgba(235,255,121,.7)}
 .acgo.rbtn:active{transform:scale(.97)}
 @media (prefers-reduced-motion:no-preference){.acgo.rbtn{animation:rbspin 4s linear infinite}.acgo.rbtn:hover{animation-duration:1.4s}}
+.inkp .acgo.rbtn{justify-self:start}
 @keyframes rbspin{to{--ra:360deg}}
 </style>
 </head>
@@ -1402,7 +1403,7 @@ transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),
         <div class="inkp">
             <div class="cap"><span>speak with me:</span><span class="jpm">個人レッスン</span></div>
             <p class="say2">HelloTalk gets you talking. if you want someone to fix your mistakes as you go, speak with me. private lessons are 1 on 1, online, built around your level and goals. the focus is speaking without a script.</p>
-            <a class="acgo" href="#private" style="color:#EBFF79">private lessons ></a>
+            <a class="acgo rbtn" href="#private">private lessons ></a>
           </div>
       </div>
     </section>
@@ -1566,7 +1567,7 @@ transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),
         <div class="inkp">
             <div class="cap"><span>speak with me:</span><span class="jpm">個人レッスン</span></div>
             <p class="say2">with N4 grammar you can say a lot more. practise it out loud with me, and I fix your mistakes as you go. private lessons are 1 on 1, online, built around your level and goals. the focus is speaking without a script.</p>
-            <a class="acgo" href="#private" style="color:#EBFF79">private lessons ></a>
+            <a class="acgo rbtn" href="#private">private lessons ></a>
           </div>
         <div class="lsb">
           <h3>test day <span class="jpm">試験当日</span></h3>
@@ -1725,7 +1726,7 @@ transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),
         <div class="inkp">
             <div class="cap"><span>speak with me:</span><span class="jpm">個人レッスン</span></div>
             <p class="say2">at N3 the gap is speaking at normal speed without freezing. that is what we train, one on one. private lessons are 1 on 1, online, built around your level and goals. the focus is speaking without a script.</p>
-            <a class="acgo" href="#private" style="color:#EBFF79">private lessons ></a>
+            <a class="acgo rbtn" href="#private">private lessons ></a>
           </div>
         <div class="lsb">
           <h3>test day <span class="jpm">試験当日</span></h3>
@@ -1884,7 +1885,7 @@ transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),
         <div class="inkp">
             <div class="cap"><span>speak with me:</span><span class="jpm">個人レッスン</span></div>
             <p class="say2">N2 listening is fast. the quickest way to keep up is talking at that speed every week, with someone who corrects you. private lessons are 1 on 1, online, built around your level and goals. the focus is speaking without a script.</p>
-            <a class="acgo" href="#private" style="color:#EBFF79">private lessons ></a>
+            <a class="acgo rbtn" href="#private">private lessons ></a>
           </div>
         <div class="lsb">
           <h3>test day <span class="jpm">試験当日</span></h3>
@@ -2041,7 +2042,7 @@ transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),
         <div class="inkp">
             <div class="cap"><span>speak with me:</span><span class="jpm">個人レッスン</span></div>
             <p class="say2">at N1, sounding natural is the last step. we talk at full speed and fix the small things that give you away. private lessons are 1 on 1, online, built around your level and goals. the focus is speaking without a script.</p>
-            <a class="acgo" href="#private" style="color:#EBFF79">private lessons ></a>
+            <a class="acgo rbtn" href="#private">private lessons ></a>
           </div>
         <div class="lsb">
           <h3>test day <span class="jpm">試験当日</span></h3>
@@ -2189,7 +2190,7 @@ transform:scale(1.04);box-shadow:0 0 0 1.5px #000,0 0 24px rgba(255,192,251,.9),
           <li>I confirm a time with you. you pay to hold your spot</li>
           <li>private lessons are one on one, online or in person, 60 or 90 min. group lessons are in person at a cafe in Somerset, max 5 students</li>
         </ol>
-        <p><a class="acgo" href="https://ig.me/m/mado_japan" target="_blank" rel="noopener">dm me for availability ></a></p>
+        <p><a class="acgo rbtn" href="https://ig.me/m/mado_japan" target="_blank" rel="noopener">dm me for availability ></a></p>
       </div>
     </section>
     <section>
